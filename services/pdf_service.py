@@ -2,7 +2,7 @@ from pypdf import PdfWriter, PdfReader
 import os
 
 # Asegurar que el directorio de salida exista
-OUTPUT_DIR = "documentos_generados"
+from config import OUTPUT_DIR
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 def generar_html_preview(tipo_documento: str, datos: dict) -> str:

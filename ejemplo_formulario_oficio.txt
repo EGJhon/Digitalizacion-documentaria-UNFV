@@ -1,0 +1,37 @@
+EJEMPLO FICTICIO PARA LLENAR EL FORMULARIO DE OFICIO
+====================================================
+
+Sección: Formulario de Oficio
+
+Lema del Año: Año del fortalecimiento de la gestión documentaria
+Lugar: San Miguel
+Fecha: 2026-10-03
+N° Oficio: 001-2026-UNFV-OGD
+
+Sección: Datos del Destinatario
+
+Título: Señora doctora
+Nombre: María Elena Ramos Pérez
+Cargo: Directora de la Oficina de Administración
+Dependencia: Universidad Nacional Federico Villarreal
+
+Sección: Cuerpo del Documento
+
+Asunto: Solicitud de remisión del inventario documental
+Referencia: Memorando N° 015-2026-UNFV-OGD
+Mensaje:
+De mi consideración:
+
+Me dirijo a usted para solicitar la remisión del inventario actualizado de los documentos correspondientes al periodo enero-setiembre de 2026. Esta información permitirá completar el registro de digitalización documentaria de la oficina.
+
+Agradeceré enviar el inventario en formato digital hasta el 15 de octubre de 2026. Para cualquier coordinación, puede comunicarse con la Oficina de Gestión Documentaria.
+
+Atentamente,
+
+Sección: Datos Finales
+
+Nombre del Remitente (Firma): Carlos Alberto Vega Torres
+Número de Trámite (NT): 2026-00482
+Folios: 2
+Con copia (Cc): Archivo Central; Oficina de Tecnología de la Información
+ 

@@ -1,0 +1,14 @@
+0.INSTALACIÓN EN OTRA PC (Windows)
+
+1. Copia la carpeta completa del proyecto a la nueva PC (incluye requirements.txt y iniciar-local.ps1).
+2. Instala Python 3.10 o superior y marca “Add Python to PATH”.
+3. Abre PowerShell en la carpeta del proyecto y ejecuta:
+   powershell -ExecutionPolicy Bypass -File .\iniciar-local.ps1
+   La primera ejecución crea el entorno e instala las dependencias; requiere internet.
+4. Cuando termine, abre http://127.0.0.1:8000/ en el navegador.
+
+Acceso inicial: admin / admin123. Cambia la contraseña en .env.
+Para detener el programa, vuelve a PowerShell y pulsa Ctrl+C.
+
+Opcional: instala Poppler para extraer texto de PDF y wkhtmltopdf para generar PDFs; configura POPPLER_PATH o WKHTMLTOPDF_PATH en .env si no están en PATH.
+Si necesitas conservar los datos existentes, copia también digitalizacion.db y documentos_generados. No compartas el archivo .env con sus claves.

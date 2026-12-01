@@ -2,7 +2,8 @@ import io
 import numpy as np
 from PIL import Image
 from pdf2image import convert_from_bytes
-import easyocr
+import os
+import config
 
 # Variable global para cargar el modelo de forma perezosa (lazy loading)
 reader = None
@@ -10,6 +11,7 @@ reader = None
 def load_ai_model():
     global reader
     if reader is None:
+        import easyocr
         print("Cargando modelo de IA (EasyOCR con Deep Learning)...")
         # Inicializa el modelo para español. Usa GPU si está disponible, sino CPU.
         reader = easyocr.Reader(['es'], gpu=False)
@@ -24,7 +26,7 @@ def extraer_datos_oficio(file_bytes: bytes, filename: str) -> dict:
     try:
         # 1. Preparar la imagen
         if filename.lower().endswith('.pdf'):
-            images = convert_from_bytes(file_bytes, first_page=1, last_page=1)
+            images = convert_from_bytes(file_bytes, first_page=1, last_page=1, poppler_path=config.poppler_path())
             if not images:
                 raise ValueError("No se pudo extraer ninguna página del PDF.")
             imagen = images[0].convert("RGB")
@@ -82,48 +84,43 @@ def extraer_datos_oficio(file_bytes: bytes, filename: str) -> dict:
     }
 
 
+def extraer_texto_resolucion(file_bytes: bytes, filename: str) -> str:
+    """Lee texto seleccionable de PDF; usa OCR para escaneos e imágenes."""
+    if filename.lower().endswith('.pdf'):
+        from pypdf import PdfReader
+        try:
+            pdf = PdfReader(io.BytesIO(file_bytes))
+            texto = "\n".join(pagina.extract_text() or "" for pagina in pdf.pages).strip()
+            if len(texto) >= 80:
+                return texto
+        except Exception:
+            pass  # PDF escaneado: intentar OCR.
+        try:
+            images = convert_from_bytes(file_bytes, poppler_path=config.poppler_path())
+        except Exception as exc:
+            raise RuntimeError("No se pudo convertir el PDF escaneado. Verifique POPPLER_PATH y los ejecutables pdfinfo.exe y pdftoppm.exe.") from exc
+        if not images:
+            raise ValueError("El PDF no contiene páginas legibles")
+    else:
+        images = [Image.open(io.BytesIO(file_bytes))]
+    load_ai_model()
+    lineas = []
+    for imagen in images:
+        lineas.extend(reader.readtext(np.array(imagen.convert("RGB")), detail=0, paragraph=False))
+    texto = "\n".join(lineas).strip()
+    if not texto:
+        raise ValueError("No se detectó texto en el documento")
+    return texto
+
+
 def extraer_datos_resolucion(file_bytes: bytes, filename: str) -> dict:
-    """
-    Recibe los bytes de un archivo (PDF o Imagen).
-    Utiliza IA (EasyOCR y LLM) para leer y estructurar una resolución.
-    """
-    try:
-        load_ai_model()
-        texto_para_regex = ""
-
-        if filename.lower().endswith('.pdf'):
-            # Convertir todas las páginas (no limitar a last_page=1)
-            images = convert_from_bytes(file_bytes)
-            if not images:
-                raise ValueError("No se pudo extraer ninguna página del PDF.")
-            
-            for i, img in enumerate(images):
-                imagen = img.convert("RGB")
-                img_np = np.array(imagen)
-                result = reader.readtext(img_np, detail=0, paragraph=False)
-                texto_para_regex += "\n".join(result) + "\n"
-        else:
-            imagen = Image.open(io.BytesIO(file_bytes)).convert("RGB")
-            img_np = np.array(imagen)
-            result = reader.readtext(img_np, detail=0, paragraph=False)
-            texto_para_regex = "\n".join(result)
-
-        
-    except Exception as e:
-        print(f"Error procesando con IA local: {e}")
-        return {
-            "texto_crudo": f"Error IA: {str(e)}",
-            "datos_sugeridos": {}
-        }
-    
-    from services.llm_service import extraer_json_con_llm_resolucion
-    datos = extraer_json_con_llm_resolucion(texto_para_regex)
-    
-    if not datos:
-        print("Fallo el LLM para resolucion, devolviendo vacio.")
-        datos = {}
-        
-    return {
-        "texto_crudo": texto_para_regex,
-        "datos_sugeridos": datos
-    }
+    texto = extraer_texto_resolucion(file_bytes, filename)
+    from services.llm_service import extraer_json_con_llm_resolucion, estado_proveedores
+    datos = extraer_json_con_llm_resolucion(texto)
+    if not datos or not any(valor for valor in datos.values()):
+        raise RuntimeError(
+            f"Se leyó el PDF ({len(texto)} caracteres de texto), pero el modelo de IA no devolvió campos. "
+            f"{estado_proveedores()} Intente de nuevo; si el documento es un escaneo de baja calidad, "
+            "use una imagen más nítida o cree la resolución manualmente."
+        )
+    return {"texto_crudo": texto, "datos_sugeridos": datos}

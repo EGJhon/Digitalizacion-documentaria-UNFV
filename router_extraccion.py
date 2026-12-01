@@ -1,6 +1,9 @@
 from fastapi import APIRouter, UploadFile, File, Form, Depends, HTTPException
 from sqlalchemy.orm import Session
+import time
+
 from services.ocr_service import extraer_datos_oficio, extraer_datos_resolucion
+from services import llm_service
 import models
 from database import get_db
 from dependencies import get_current_user
@@ -9,6 +12,27 @@ router = APIRouter(
     prefix="/api/v1/extraer",
     tags=["Extracción OCR"]
 )
+
+
+@router.get("/estado")
+def estado_ia(
+    probar: bool = False,
+    current_user: models.User = Depends(get_current_user)
+):
+    """Indica que proveedor de IA se usa y, con ?probar=true, hace una prueba real."""
+    resumen = llm_service.resumen_proveedores()
+    if probar:
+        inicio = time.perf_counter()
+        datos = llm_service._extraer_con_proveedores(
+            'Responde solo con JSON: {"ok": true}', 64
+        )
+        resumen["prueba"] = {
+            "ok": bool(datos),
+            "respuesta": datos,
+            "segundos": round(time.perf_counter() - inicio, 1),
+        }
+        resumen["proveedor_activo"] = llm_service.resumen_proveedores()["proveedor_activo"]
+    return resumen
 
 @router.post("/oficio")
 async def extraer_oficio(

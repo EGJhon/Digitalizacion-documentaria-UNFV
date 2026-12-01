@@ -1,3 +1,4 @@
+from config import OUTPUT_DIR
 from fastapi import APIRouter, Depends, HTTPException, status, Query, UploadFile, Form, File
 from fastapi.responses import HTMLResponse, FileResponse
 import os
@@ -142,7 +143,7 @@ async def generar_resolucion(
         # Save attachment if provided
         adjunto_path = None
         if adjuntoPdf and adjuntoPdf.filename:
-            adjunto_dir = "documentos_generados/adjuntos"
+            adjunto_dir = str(OUTPUT_DIR / "adjuntos")
             import os
             os.makedirs(adjunto_dir, exist_ok=True)
             adjunto_path = os.path.join(adjunto_dir, f"adjunto_{nuevo_maestro.id}_{adjuntoPdf.filename}")
@@ -214,11 +215,13 @@ def obtener_documentos(
 ):
     try:
         from sqlalchemy import or_, and_, cast, Date
+        import json
         
         # Base query joining Maestro with CamposOficio and CamposResolucion
-        query = db.query(models.DocumentoMaestro, models.CamposOficio, models.CamposResolucion)\
+        query = db.query(models.DocumentoMaestro, models.CamposOficio, models.CamposResolucion, models.ResolucionPlantilla)\
             .outerjoin(models.CamposOficio, models.DocumentoMaestro.id == models.CamposOficio.maestro_id)\
-            .outerjoin(models.CamposResolucion, models.DocumentoMaestro.id == models.CamposResolucion.maestro_id)
+            .outerjoin(models.CamposResolucion, models.DocumentoMaestro.id == models.CamposResolucion.maestro_id)\
+            .outerjoin(models.ResolucionPlantilla, models.DocumentoMaestro.id == models.ResolucionPlantilla.maestro_id)
 
         # Apply Filters
         if tipo:
@@ -240,14 +243,15 @@ def obtener_documentos(
                     models.CamposOficio.asunto.ilike(search_term),
                     models.CamposOficio.destinatario_nombre.ilike(search_term),
                     models.CamposResolucion.nro_resolucion.ilike(search_term),
-                    models.CamposResolucion.lema_anio.ilike(search_term)
+                    models.CamposResolucion.lema_anio.ilike(search_term),
+                    models.ResolucionPlantilla.datos_json.ilike(search_term)
                 )
             )
 
         documentos = query.all()
         
         resultados = []
-        for maestro, oficio, resolucion in documentos:
+        for maestro, oficio, resolucion, plantilla in documentos:
             campos_especificos = {}
             if maestro.tipo_documento.value == "oficio" and oficio:
                 campos_especificos = {
@@ -273,6 +277,13 @@ def obtener_documentos(
                     "secretario_nombre": resolucion.secretario_nombre,
                     "rectora_nombre": resolucion.rectora_nombre
                 }
+            elif maestro.tipo_documento.value == "resolucion" and plantilla:
+                datos_plantilla = json.loads(plantilla.datos_json or "{}")
+                campos_especificos = {
+                    "tipo_tramite": plantilla.tipo_tramite,
+                    "nro_resolucion": datos_plantilla.get("NUMERO_RESOLUCION") or datos_plantilla.get("ID_RESOLUCION") or "",
+                    **datos_plantilla,
+                }
             
             resultados.append({
                 "id_maestro": maestro.id,
@@ -294,7 +305,19 @@ def descargar_documento(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user)
 ):
-    file_path = os.path.join("documentos_generados", filename)
+    file_path = os.path.join(OUTPUT_DIR, filename)
+
+    import re as _re
+    m = _re.match(r"resolucion_(\d+)\.pdf", filename)
+    if m:
+        try:
+            from router_plantillas import regenerar_pdf_plantilla
+            ruta = regenerar_pdf_plantilla(int(m.group(1)), db)
+            if ruta:
+                file_path = str(ruta)
+        except Exception:
+            pass
+
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="Documento no encontrado o no ha sido generado")
         

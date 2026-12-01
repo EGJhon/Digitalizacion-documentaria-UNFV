@@ -341,6 +341,29 @@ table tr:hover td {
     background-color: #f4f6f9;
 }
 
+.tabla-bachilleres-editor {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.tabla-bachilleres-editor th,
+.tabla-bachilleres-editor td {
+    padding: 6px;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.tabla-bachilleres-editor input {
+    min-width: 105px;
+    padding: 7px;
+}
+
+.tabla-bachilleres-editor td:first-child input,
+.tabla-bachilleres-editor td:nth-child(4) input {
+    min-width: 155px;
+}
+
 .badge {
     padding: 4px 10px;
     border-radius: 20px;

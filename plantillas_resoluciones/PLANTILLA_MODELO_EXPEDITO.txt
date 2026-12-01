@@ -1,0 +1,41 @@
+RESOLUCIÓN DECANAL Nº {NUMERO_RESOLUCION}-CF-FIIS-UNFV
+
+Lima, {FECHA_RESOLUCION}
+
+Visto, el Oficio N° {NUMEROS_OFICIOS}-OGYGE-FIIS-UNFV de fecha {FECHA_OFICIO}, mediante el cual, el Jefe de la Oficina de Grados y Gestión del Egresado, con Visto Bueno del Decano de la Facultad de Ingeniería Industrial y de Sistemas, remite a la Secretaría Académica de la Facultad de Ingeniería Industrial y de Sistemas, {CANTIDAD_EXPEDIENTES} expedientes escaneados en formato PDF, de los Bachilleres que solicitan la resolución que los declare EXPEDITO para la obtención del Título Profesional en sus respectivas especialidades, a fin de que sean puestos a consideración del Consejo de Facultad para su aprobación; y,
+
+CONSIDERANDO:
+
+Que, la Ley Universitaria Nº30220 en su Art. 67º establece que: “El Consejo de Facultad es el órgano de gobierno de la Facultad. La conducción y su dirección le corresponden al Decano…”, otorgándole atribuciones de acuerdo al Art. 70° de la citada ley, así como al Art. 157° del Estatuto y el Art. 144° del Reglamento General de la Universidad, aprobado mediante Resolución R. N°6378-2019-CU-UNFV de fecha 10.10.2019;
+
+Que, de acuerdo a lo prescrito en el numeral 155.1) del Art. 155º del Estatuto de la Universidad Nacional Federico Villarreal, aprobado por Resolución Nº004-2015-AE-UNFV del 08.01.2015 y promulgado mediante Resolución R. N°7122-2015-UNFV de fecha 09.01.2015, señala que: “El Decano es la máxima autoridad ejecutiva del Gobierno de la Facultad. Representa a la Facultad ante el Consejo Universitario y Asamblea Universitaria, conforme lo dispone el presente Estatuto”;
+
+Que, con Oficio Circular N°047-2000-ORGT-SG-UNFV del 05.04.2000, se dispone que a partir de la fecha todos los expedientes de la Oficina de Grados y Gestión del Egresado que sean remitidos por las Facultades deben contener, además del Acta de Sustentación, para el caso de Títulos, la Resolución de Expedito y Resolución que otorga el respectivo Grado o Título, por lo que debe darse fiel cumplimiento de tal disposición;
+
+Que, con Resolución R. Nº2900-2018-UNFV del 25.06.2018, se aprueba el Reglamento General de Grados y Títulos de la Universidad Nacional Federico Villarreal, que en su Título II, Capítulo III, Art. 17º señala: “Es otorgado por la universidad a nombre de la nación luego de la obtención del grado académico de bachiller, previa aprobación de una tesis o trabajo de suficiencia profesional”; asimismo, el Art. 19° señala que el Título Profesional es aprobado por el Consejo de Facultad respectivo y conferido por el Consejo Universitario, el diploma lleva las firmas del Rector, Secretario General y Decano de la Facultad, así como del interesado; y sus modificatorias según Resolución R. N°4211-2018-CU-UNFV de fecha 19.12.2018;
+
+Que, mediante Resolución R. N°7265-2020-CU-FIIS-UNFV de fecha 12.03.2020, se modifica el punto 2 del literal b), del numeral 2 de la Décima Primera Disposición Complementaria y Final del Reglamento General de Grados y Títulos de la Universidad Nacional Federico Villarreal, aprobado mediante Resolución R. Nº2900-2018-UNFV del 25.06.2018 y su modificatoria Resolución R. N°4211-2018-CU-UNFV de fecha 19.12.2018, que establece la modalidad de Examen de Suficiencia Profesional;
+
+Que, con Oficio N° {NUMEROS_OFICIOS}-OGYGE-FIIS-UNFV, el Jefe de la Oficina de Grados y Gestión del Egresado, con Visto Bueno del Decano de la Facultad de Ingeniería Industrial y de Sistemas, remite {CANTIDAD_EXPEDIENTES} expedientes para que sean aprobados en Consejo de Facultad y se emita la Resolución que los declara EXPEDITO para la obtención del Título Profesional en sus respectivas especialidades;
+
+Que, conforme a lo establecido en el Decreto Legislativo N°1246, Ley de Simplificación Administrativa, que tiene como objetivo la reducción de trámites administrativos innecesarios, se busca promover la accesibilidad de los estudiantes a los servicios públicos que esta Casa Superior de Estudios ofrece, eliminando la carga de requisitos y formalidades excesivas, y facilitando así su interacción con la institución;
+
+Que, el Consejo de Facultad, en su Sesión {TIPO_SESSION} presencial N° {NUM_SESSION}, llevada a cabo el día {FECHA_SESION}, acordó declarar EXPEDITO para la obtención del Título Profesional en sus respectivas especialidades a los {CANTIDAD_EXPEDIENTES} bachilleres inmersos en el ARTÍCULO PRIMERO de la presente resolución, en concordancia con la normatividad vigente en esta Casa de Estudios Superiores, por lo que corresponde emitir el acto resolutivo correspondiente;
+
+De conformidad con la Ley Universitaria N°30220, el Decreto Legislativo N°1246, el Estatuto y Reglamento General de la Universidad Nacional Federico Villarreal;
+
+SE RESUELVE:
+
+ARTÍCULO PRIMERO.- DECLARAR EXPEDITO para optar el Título Profesional en sus respectivas especialidades, a los {CANTIDAD_EXPEDIENTES} bachilleres incursos en los Oficios de Vistos, según la especialidad que se detalla a continuación:
+
+{TABLA_BACHILLERES}
+
+ARTÍCULO SEGUNDO.- La Oficina de Grados y Gestión del Egresado de la Facultad de Ingeniería Industrial y de Sistemas adoptará las medidas pertinentes para dar cumplimiento a la presente Resolución.
+
+Regístrese, Comuníquese y Archívese;
+
+{FIRMAS}
+
+{INICIALES}
+
+NT: {NUMERO_TRAMITE}

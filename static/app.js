@@ -247,11 +247,12 @@ if(fileInput) {
 if(btnExtraer) {
     btnExtraer.addEventListener('click', async () => {
         if (!fileInput.files || fileInput.files.length === 0) {
-            alert("Seleccione una imagen primero.");
+            alert("Seleccione un PDF o una imagen primero.");
             return;
         }
         
         ocrLoader.style.display = 'block';
+        btnExtraer.disabled = true;
         ocrMsg.textContent = "Extrayendo información...";
         formularioRevisionContainer.classList.add('hidden');
         
@@ -265,18 +266,31 @@ if(btnExtraer) {
         const tipo = document.getElementById('tipoDigitalizarSelect')?.value || 'oficio';
 
         try {
-            const res = await window.apiFetch(`/api/v1/extraer/${tipo}`, {
+            const endpoint = tipo.startsWith('plantilla:')
+                ? `/api/v1/plantillas/extraer/${tipo.split(':')[1]}`
+                : `/api/v1/extraer/${tipo}`;
+            const res = await window.apiFetch(endpoint, {
                 method: "POST",
                 body: formData
             });
             
             if (res.ok) {
                 const data = await res.json();
-                ocrMsg.textContent = "¡Datos extraídos con éxito! Revisalos abajo.";
+                const tipoPlantillaDigitalizada = tipo.startsWith('plantilla:') ? tipo.split(':')[1] : null;
+                const configTablaExtraida = tipoPlantillaDigitalizada ? esquemaTabla(tipoPlantillaDigitalizada) : null;
+                ocrMsg.textContent = configTablaExtraida && !(data.filas_tabla || []).length
+                    ? 'Se extrajeron los campos generales, pero la IA no detectó filas de la tabla. Revisa la legibilidad del PDF o vuelve a intentarlo.'
+                    : '¡Datos extraídos con éxito! Revisa los resultados abajo.';
                 
                 formularioRevisionContainer.classList.remove('hidden');
                 
-                if (tipo === 'oficio') {
+                if (tipo.startsWith('plantilla:')) {
+                    if (!catalogoPlantillas.length) await cargarPlantillas();
+                    document.getElementById('docFormDigitalizar').classList.add('hidden');
+                    document.getElementById('docFormDigitalizarResolucion').classList.add('hidden');
+                    mostrarCamposDigitalizarPlantilla(tipo.split(':')[1], data);
+                } else if (tipo === 'oficio') {
+                    document.getElementById('docFormDigitalizarPlantilla').classList.add('hidden');
                     document.getElementById('docFormDigitalizar').classList.remove('hidden');
                     const formRes = document.getElementById('docFormDigitalizarResolucion');
                     if(formRes) formRes.classList.add('hidden');
@@ -296,6 +310,7 @@ if(btnExtraer) {
                     document.getElementById('d_folios').value = data.datos_sugeridos.folios || "";
                     document.getElementById('d_copia').value = data.datos_sugeridos.copia || "";
                 } else if (tipo === 'resolucion') {
+                    document.getElementById('docFormDigitalizarPlantilla').classList.add('hidden');
                     document.getElementById('docFormDigitalizar').classList.add('hidden');
                     const formRes = document.getElementById('docFormDigitalizarResolucion');
                     if(formRes) formRes.classList.remove('hidden');
@@ -313,13 +328,15 @@ if(btnExtraer) {
                 }
             } else {
                 ocrMsg.textContent = "";
-                alert("Error en la extracción OCR.");
+                const error = await res.json().catch(() => ({}));
+                alert(error.detail || "Error en la extracción OCR.");
             }
         } catch (e) {
             ocrMsg.textContent = "";
             alert("Error de conexión con el servidor OCR.");
         } finally {
             ocrLoader.style.display = 'none';
+            btnExtraer.disabled = false;
         }
     });
 }
@@ -888,4 +905,278 @@ document.getElementById('docFormDigitalizarResolucion')?.addEventListener('submi
         console.error(err);
         alert("Error de conexión al guardar.");
     }
+});
+
+
+// Resoluciones basadas en las plantillas de sesiones.
+const formPlantilla = document.getElementById('docFormPlantilla');
+const tipoPlantilla = document.getElementById('plantillaTipo');
+let catalogoPlantillas = [];
+const esquemasTablasPlantilla = {
+    expedito: {marcador:'TABLA_BACHILLERES', json:'BACHILLERES_JSON', campos:[['N_ORDEN','N°'],['APELLIDOS_NOMBRES','Apellidos y nombres'],['EXP_N','Exp. N°'],['FOLIOS','Folios'],['ESPECIALIDAD','Especialidad']]},
+    titulo_profesional: {marcador:'TABLA_BACHILLERES', json:'BACHILLERES_JSON', campos:[['N_ORDEN','N°'],['APELLIDOS_NOMBRES','Apellidos y nombres'],['EXP_N','Exp. N°'],['MODALIDAD','Modalidad'],['FOLIOS','Folios'],['ESPECIALIDAD','Especialidad']]},
+    reserva_matricula: {marcador:'TABLA_RESERVA_MATRICULA', json:'RESERVA_MATRICULA_JSON', campos:[['APELLIDOS_NOMBRES','Apellidos y nombres'],['CODIGO','Código'],['CONDICION','Condición']]},
+    contratacion_docente: {marcador:'TABLA', json:'DOCENTES_JSON', campos:[['N_ORDEN','N°'],['APELLIDOS_NOMBRES','Apellidos y nombres'],['CORREO_INSTITUCIONAL','Correo institucional'],['DNI','DNI'],['CATEGORIA_DOCENTE','Categoría docente'],['CONDICION_MIEMBRO','Condición de miembro']]},
+};
+let filasTablaDigitalizarActuales = [];
+function esquemaTabla(tipo) { return esquemasTablasPlantilla[tipo] || null; }
+function filasTablaDesdeEditor(tbodyId, tipo) {
+    const esquema = esquemaTabla(tipo);
+    if (!esquema) return [];
+    return [...document.querySelectorAll(`#${tbodyId} tr`)].map((tr, indice) => {
+        const fila = {};
+        tr.querySelectorAll('[data-fila-campo]').forEach(input => fila[input.dataset.filaCampo] = input.value.trim());
+        if (esquema.campos.some(([campo]) => campo === 'N_ORDEN')) fila.N_ORDEN = String(indice + 1);
+        return fila;
+    }).filter(fila => fila.APELLIDOS_NOMBRES || fila.NOMBRE || fila.NOM_ALUMNOS);
+}
+function agregarFilaEditorTabla(tipo, tbodyId, fila = {}, onChange = () => {}) {
+    const esquema = esquemaTabla(tipo);
+    const tbody = document.getElementById(tbodyId);
+    if (!esquema || !tbody) return;
+    const tr = document.createElement('tr');
+    for (const [clave, titulo] of esquema.campos) {
+        const td = document.createElement('td');
+        if (clave === 'N_ORDEN') {
+            const numero = document.createElement('span');
+            numero.textContent = String(tbody.children.length + 1);
+            td.append(numero);
+        } else {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.dataset.filaCampo = clave;
+            input.value = fila[clave] ?? fila[clave.toLowerCase()] ?? '';
+            input.placeholder = titulo;
+            input.required = true;
+            input.addEventListener('input', onChange);
+            td.append(input);
+        }
+        tr.append(td);
+    }
+    const acciones = document.createElement('td');
+    const quitar = document.createElement('button');
+    quitar.type = 'button';
+    quitar.className = 'btn btn-orange';
+    quitar.textContent = 'Quitar';
+    quitar.addEventListener('click', () => { tr.remove(); onChange(); });
+    acciones.append(quitar);
+    tr.append(acciones);
+    tbody.append(tr);
+    onChange();
+}
+function crearEditorTabla(tipo, tbodyId, filas, onChange, ayudaTexto) {
+    const esquema = esquemaTabla(tipo);
+    const editor = document.createElement('div');
+    const ayuda = document.createElement('p');
+    ayuda.textContent = ayudaTexto;
+    const tabla = document.createElement('table');
+    tabla.className = 'tabla-bachilleres-editor';
+    const thead = document.createElement('thead');
+    const encabezado = document.createElement('tr');
+    for (const [, titulo] of esquema.campos) {
+        const th = document.createElement('th'); th.textContent = titulo; encabezado.append(th);
+    }
+    const thAcciones = document.createElement('th'); thAcciones.textContent = ''; encabezado.append(thAcciones);
+    thead.append(encabezado);
+    const tbody = document.createElement('tbody'); tbody.id = tbodyId;
+    tabla.append(thead, tbody);
+    const agregar = document.createElement('button');
+    agregar.type = 'button'; agregar.className = 'btn btn-orange'; agregar.textContent = 'Agregar fila';
+    agregar.addEventListener('click', () => agregarFilaEditorTabla(tipo, tbodyId, {}, onChange));
+    editor.append(ayuda, tabla, agregar);
+    (filas || []).forEach(fila => agregarFilaEditorTabla(tipo, tbodyId, fila, onChange));
+    if (!filas?.length) agregarFilaEditorTabla(tipo, tbodyId, {}, onChange);
+    return editor;
+}
+function crearTablaExtraidaSoloLectura(tipo, filas) {
+    const esquema = esquemaTabla(tipo);
+    const contenedor = document.createElement('div');
+    const ayuda = document.createElement('p');
+    const tabla = document.createElement('table');
+    tabla.className = 'tabla-bachilleres-editor';
+    const thead = document.createElement('thead');
+    const encabezado = document.createElement('tr');
+    esquema.campos.forEach(([, titulo]) => {
+        const th = document.createElement('th'); th.textContent = titulo; encabezado.append(th);
+    });
+    thead.append(encabezado);
+    const tbody = document.createElement('tbody');
+    tabla.append(thead, tbody);
+    if (!filas.length) {
+        ayuda.textContent = 'La IA no detectó filas de la tabla en este PDF. Vuelve a extraer con un documento legible; para ingresar datos manualmente, usa Crear.';
+        contenedor.append(ayuda);
+        return contenedor;
+    }
+    ayuda.textContent = `Filas detectadas por IA: ${filas.length}. Revisa los datos antes de guardar.`;
+    filas.forEach((fila, indice) => {
+        const tr = document.createElement('tr');
+        esquema.campos.forEach(([clave]) => {
+            const td = document.createElement('td');
+            const valor = clave === 'N_ORDEN'
+                ? (fila[clave] || indice + 1)
+                : (fila[clave] ?? fila[clave.toLowerCase()] ?? '');
+            td.textContent = String(valor);
+            tr.append(td);
+        });
+        tbody.append(tr);
+    });
+    contenedor.append(ayuda, tabla);
+    return contenedor;
+}
+function alternarFormularioPlantilla() {
+    const elegido = document.getElementById('tipoCrearSelect')?.value;
+    formPlantilla?.classList.toggle('hidden', elegido !== 'resolucion_plantilla');
+    if (elegido === 'resolucion_plantilla') {
+        document.getElementById('docFormCrear')?.classList.add('hidden');
+        document.getElementById('docFormResolucion')?.classList.add('hidden');
+    }
+}
+document.getElementById('tipoCrearSelect')?.addEventListener('change', alternarFormularioPlantilla);
+async function cargarPlantillas() {
+    const res = await window.apiFetch('/api/v1/plantillas');
+    if (!res.ok) throw new Error('No se pudieron cargar las plantillas');
+    catalogoPlantillas = await res.json();
+    tipoPlantilla.replaceChildren();
+    for (const item of catalogoPlantillas) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = item.nombre;
+        tipoPlantilla.append(option);
+    }
+    dibujarCamposPlantilla();
+}
+function dibujarCamposPlantilla() {
+    const area = document.getElementById('plantillaCampos');
+    area.replaceChildren();
+    const item = catalogoPlantillas.find(x => x.id === tipoPlantilla.value);
+    for (const clave of item?.campos || []) {
+        const grupo = document.createElement('div');
+        grupo.className = 'form-group';
+        const label = document.createElement('label');
+        label.textContent = clave.replaceAll('_', ' ');
+        const esquema = esquemaTabla(tipoPlantilla.value);
+        if (esquema && clave === esquema.marcador) {
+            const editor = crearEditorTabla(tipoPlantilla.value, 'tablaFilasCrear', [], () => {
+                const oculto = document.querySelector('#plantillaCampos [data-campo="' + esquema.marcador + '"]');
+                if (oculto) oculto.value = JSON.stringify(filasTablaDesdeEditor('tablaFilasCrear', tipoPlantilla.value));
+            }, 'Agregue y revise las filas que se incluirán en la tabla del documento.');
+            const oculto = document.createElement('input');
+            oculto.type = 'hidden'; oculto.dataset.campo = clave;
+            editor.append(oculto);
+            grupo.append(label, editor);
+            area.append(grupo);
+            continue;
+        }
+        const input = document.createElement(/TABLA|FIRMAS|MIEMBROS|ALUMNOS|CURSOS/.test(clave) ? 'textarea' : 'input');
+        input.dataset.campo = clave;
+        input.required = true;
+        if (input.tagName === 'TEXTAREA') input.rows = 3;
+        grupo.append(label, input);
+        area.append(grupo);
+    }
+}
+function datosPlantilla() {
+    const campos = {};
+    for (const input of document.querySelectorAll('#plantillaCampos [data-campo]')) campos[input.dataset.campo] = input.value.trim();
+    const esquema = esquemaTabla(tipoPlantilla.value);
+    if (esquema) campos[esquema.json] = JSON.stringify(filasTablaDesdeEditor('tablaFilasCrear', tipoPlantilla.value));
+    return {tipo_tramite: tipoPlantilla.value, campos};
+}
+tipoPlantilla?.addEventListener('change', dibujarCamposPlantilla);
+cargarPlantillas().catch(err => console.error(err));
+document.getElementById('plantillaPreview')?.addEventListener('click', async () => {
+    try {
+        const res = await window.apiFetch('/api/v1/plantillas/preview', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(datosPlantilla())});
+        if (!res.ok) throw new Error((await res.json()).detail);
+        document.getElementById('previewIframeCrear').srcdoc = await res.text();
+    } catch (err) { alert(String(err.message || err)); }
+});
+formPlantilla?.addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+        const res = await window.apiFetch('/api/v1/plantillas', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(datosPlantilla())});
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.detail);
+        alert('Resolución generada correctamente');
+        const pdf = await window.apiFetch(result.pdf_url);
+        if (pdf.ok) document.getElementById('previewIframeCrear').src = URL.createObjectURL(await pdf.blob());
+    } catch (err) { alert(String(err.message || err)); }
+});
+
+
+// Revisión de resoluciones por trámite dentro de Digitalizar.
+function mostrarCamposDigitalizarPlantilla(tipo, datos) {
+    const catalogo = catalogoPlantillas.find(x => x.id === tipo);
+    if (!catalogo) throw new Error('No se cargaron los campos del trámite. Actualice la página.');
+    const contenedor = document.getElementById('digitalizarPlantillaCampos');
+    contenedor.replaceChildren();
+    const esquemaActual = esquemaTabla(tipo);
+    filasTablaDigitalizarActuales = esquemaActual ? (datos.filas_tabla || []) : [];
+    for (const clave of catalogo.campos) {
+        const grupo = document.createElement('div');
+        grupo.className = 'form-group';
+        const label = document.createElement('label');
+        label.textContent = clave.replaceAll('_', ' ');
+        const esquema = esquemaActual;
+        if (esquema && clave === esquema.marcador) {
+            const editor = crearTablaExtraidaSoloLectura(tipo, filasTablaDigitalizarActuales);
+            const oculto = document.createElement('input');
+            oculto.type = 'hidden'; oculto.dataset.campo = clave;
+            editor.append(oculto);
+            grupo.append(label, editor);
+            contenedor.append(grupo);
+            continue;
+        }
+        const input = document.createElement(/TABLA|FIRMAS|MIEMBROS|ALUMNOS|CURSOS/.test(clave) ? 'textarea' : 'input');
+        input.dataset.campo = clave;
+        input.required = true;
+        input.value = datos.campos?.[clave] || '';
+        if (input.tagName === 'TEXTAREA') input.rows = 3;
+        grupo.append(label, input);
+        contenedor.append(grupo);
+    }
+    document.getElementById('digitalizarPlantillaTexto').value = datos.texto_crudo || '';
+    document.getElementById('docFormDigitalizarPlantilla').classList.remove('hidden');
+}
+document.getElementById('docFormDigitalizarPlantilla')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const tipo = document.getElementById('tipoDigitalizarSelect').value.split(':')[1];
+    const campos = {};
+    for (const input of document.querySelectorAll('#digitalizarPlantillaCampos [data-campo]')) campos[input.dataset.campo] = input.value.trim();
+    const esquema = esquemaTabla(tipo);
+    if (esquema) {
+        if (!filasTablaDigitalizarActuales.length) return alert('La IA no detectó filas de la tabla. Vuelve a extraer el PDF o crea el documento manualmente desde Crear.');
+        campos[esquema.json] = JSON.stringify(filasTablaDigitalizarActuales);
+    }
+    try {
+        const res = await window.apiFetch('/api/v1/plantillas', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({tipo_tramite: tipo, campos})
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.detail);
+        alert('Resolución generada y guardada correctamente');
+        const pdf = await window.apiFetch(result.pdf_url);
+        if (pdf.ok) document.getElementById('pdfViewer').src = URL.createObjectURL(await pdf.blob());
+    } catch (err) { alert(String(err.message || err)); }
+});
+
+// Permite soltar o pegar un archivo en la zona de carga.
+const dropDigitalizar = document.getElementById('digitalizarDropZone');
+function asignarArchivoDigitalizar(archivo) {
+    if (!archivo || !(archivo.type === 'application/pdf' || archivo.type.startsWith('image/'))) return false;
+    const dt = new DataTransfer();
+    dt.items.add(archivo);
+    document.getElementById('fileInput').files = dt.files;
+    document.getElementById('fileInput').dispatchEvent(new Event('change'));
+    return true;
+}
+dropDigitalizar?.addEventListener('dragover', event => event.preventDefault());
+dropDigitalizar?.addEventListener('drop', event => {
+    event.preventDefault();
+    asignarArchivoDigitalizar(event.dataTransfer.files[0]);
+});
+dropDigitalizar?.addEventListener('paste', event => {
+    const archivo = [...(event.clipboardData?.files || [])][0];
+    if (asignarArchivoDigitalizar(archivo)) event.preventDefault();
 });

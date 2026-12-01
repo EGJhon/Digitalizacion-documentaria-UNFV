@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Dashboard - UNFV Digital</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261024-tablas">
 </head>
 <body>
     
@@ -89,7 +89,8 @@
                             <label>Tipo de Documento a Crear</label>
                             <select id="tipoCrearSelect">
                                 <option value="oficio">Oficio</option>
-                                <option value="resolucion">Resolución</option>
+                                <option value="resolucion">Resolución libre</option>
+                                <option value="resolucion_plantilla">Resolución por trámite</option>
                             </select>
                         </div>
 
@@ -264,6 +265,13 @@
                                 </button>
                             </div>
                         </form>
+<form id="docFormPlantilla" class="hidden">
+  <div class="form-group"><label>Trámite</label><select id="plantillaTipo"></select></div>
+  <p>Complete los datos de la plantilla y revise el texto antes de emitir la resolución.</p>
+  <div id="plantillaCampos"></div>
+  <button type="button" id="plantillaPreview" class="btn btn-orange">Previsualizar</button>
+  <button type="submit" class="btn btn-blue">Generar y guardar resolución</button>
+</form>
 
                     </div>
 
@@ -335,11 +343,17 @@
                                 <select id="tipoDigitalizarSelect">
                                     <option value="oficio">Oficio</option>
                                     <option value="resolucion">Resolución</option>
+                                    <option value="plantilla:expedito">Expedito</option>
+                                    <option value="plantilla:titulo_profesional">Título profesional</option>
+                                    <option value="plantilla:reserva_matricula">Reserva de matrícula</option>
+                                    <option value="plantilla:reactualizacion">Reactualización</option>
+                                    <option value="plantilla:contratacion_docente">Contratación docente</option>
                                 </select>
                             </div>
 
-                            <div style="background: var(--bg-color); padding: 20px; border-radius: 8px; border: 1px dashed #c0c6cc; margin-bottom: 25px;">
-                                <div class="form-section-title" style="margin-top: 0; border: none; padding: 0;">1. Subir Documento Escaneado</div>
+                            <div id="digitalizarDropZone" tabindex="0" style="background: var(--bg-color); padding: 20px; border-radius: 8px; border: 1px dashed #c0c6cc; margin-bottom: 25px;">
+                                <div class="form-section-title" style="margin-top: 0; border: none; padding: 0;">1. Subir, arrastrar o pegar PDF/imagen</div>
+                                <p style="font-size:0.85rem;color:#526273;">Seleccione el archivo, arrástrelo aquí o haga clic en esta zona y péguelo con Ctrl+V.</p>
                                 <input type="file" id="fileInput" accept="image/png, image/jpeg, application/pdf" class="form-group" style="background: white; border: none; padding: 0;">
                                 <button id="btnExtraer" class="btn btn-blue" style="margin-top: 10px;">
                                     <i class="fas fa-magic"></i> Extraer Datos con IA (OCR)
@@ -495,6 +509,12 @@
                                             <i class="fas fa-check"></i> Confirmar y Guardar
                                         </button>
                                     </div>
+                                </form>
+                                <form id="docFormDigitalizarPlantilla" class="hidden">
+                                    <p>Revise los datos sugeridos. Complete los campos vacíos antes de guardar.</p>
+                                    <div id="digitalizarPlantillaCampos"></div>
+                                    <div class="form-group"><label>Texto extraído del documento</label><textarea id="digitalizarPlantillaTexto" rows="8" readonly></textarea></div>
+                                    <button type="submit" class="btn btn-orange">Confirmar y Guardar</button>
                                 </form>
 
                             </div>
@@ -681,6 +701,6 @@
 
     <!-- Scripts -->
     <script src="auth.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=20261024-crear-manual"></script>
 </body>
 </html>

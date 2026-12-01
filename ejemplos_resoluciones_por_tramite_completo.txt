@@ -1,0 +1,291 @@
+================================================================================
+
+EJEMPLOS DE LLENADO - RESOLUCIONES POR TRAMITE
+
+Sistema de Digitalizacion Documental - UNFV
+
+================================================================================
+
+
+
+-------------------------------------------------------------------------------
+
+TIPO 1: EXPEDITO (otorgamiento de grado de Bachiller)
+
+-------------------------------------------------------------------------------
+
+
+
+TITULO: RESOLUCION NRO 015432-2026-UNFV/R
+
+
+
+Campos comunes a llenar en el formulario:
+
+-----------------------------------------
+
+NRO DE RESOLUCION: 015432-2026-UNFV/R
+
+LEMA Y ANO: Por la que se otorga el grado academico de Bachiller con
+
+          mencion en Educacion Inicial a los alumnos que citan.
+
+LUGAR Y FECHA: Lima, 14 de noviembre de 2026
+
+VISTOS: El expediente academico NRO 2024-089123; el acta de examen de
+
+        grado NRO 456 del 10 de noviembre de 2026; el informe del Jefe
+
+        de la Oficina de Grados y Titulos.
+
+CONSIDERANDOS: PRIMERO: Que los alumnos señalados han cumplido con
+
+              todos los requisitos academicos del Reglamento de Grados
+
+              y Titulos de la UNFV.
+
+              SEGUNDO: Que han aprobado satisfactoriamente la
+
+              sustentacion de su tesis de grado ante el jurado.
+
+              TERCERO: Que consta la cancelacion de los derechos de
+
+              titulacion correspondientes al ano 2026.
+
+PARRAFO PREVIO AL RESUELVE: Por todo lo expuesto, y en uso de las
+
+                            facultades que confieren la Ley Universitaria
+
+                            NRO 30220 y el Estatuto de la UNFV, se
+
+                            resuelve:
+
+ARTICULOS: Articulo 1o: Otorgar el grado academico de Bachiller con
+
+          mencion en Educacion Inicial a los alumnos detallados en la
+
+          tabla adjunta.
+
+          Articulo 2o: Ordenar a la Oficina de Grados y Titulos
+
+          inscribir dichos grados en el Libro de Registro y emitir los
+
+          titulos profesionales.
+
+          Articulo 3o: La presente resolucion se publica y entra en
+
+          vigencia a partir de su aprobacion por el Consejo
+
+          Universitario.
+
+TEXTO DE CIERRE: Comuniquese, publiquese y archivese.
+
+SECRETARIO: Mg. Carlos Alberto Ramirez Rojas, Secretario General
+
+RECTORA: Dra. Elida Doris Rostan Astete, Rectora de la UNFV
+
+
+
+TABLA DE DATOS ESPECIFICA - EXPEDITO (BACHILLERES):
+
+--------------------------------------------------
+
+NRO | APELLIDOS Y NOMBRES          | EXP. NRO    | FOLIOS | ESPECIALIDAD
+
+1   | Garcia Lopez, Ana Maria      | 20190456    | 142    | Educacion Inicial
+
+2   | Torres Mendoza, Luis Enrique | 20181234    | 138    | Educacion Inicial
+
+3   | Quispe Huaman, Carmen Rosa   | 20190789    | 145    | Educacion Inicial
+
+4   | Rojas Chavez, Jose Alejandro | 20182345    | 140    | Educacion Inicial
+
+5   | Flores Diaz, Maria Fernanda  | 20190123    | 139    | Educacion Inicial
+
+
+
+-------------------------------------------------------------------------------
+
+TIPO 2: TITULO PROFESIONAL (otorgamiento de titulo profesional)
+
+-------------------------------------------------------------------------------
+
+
+
+TITULO: RESOLUCION NRO 015789-2026-UNFV/R
+
+
+
+Campos comunes a llenar en el formulario:
+
+-----------------------------------------
+
+NRO DE RESOLUCION: 015789-2026-UNFV/R
+
+LEMA Y ANO: Por la que se otorga el titulo profesional de Ingeniero de Sistemas a los profesionales que citan.
+
+LUGAR Y FECHA: Lima, 14 de noviembre de 2026
+
+VISTOS: El expediente de titulacion NRO 2025-112233; el acta de sustentacion de tesis NRO 789 del 12 de noviembre de 2026; el informe del Decano de la Facultad de Ingenieria de Sistemas.
+
+CONSIDERANDOS: PRIMERO: Que los profesionales citados han alcanzado los requisitos academicos para la titulacion.
+
+              SEGUNDO: Que sus tesis han sido sustentadas y aprobadas por el jurado calificado.
+
+              TERCERO: Que no existen restricciones para la constitucion del credito profesional.
+
+PARRAFO PREVIO AL RESUELVE: Por lo expuesto, y en uso de las facultades que confieren la Ley Universitaria NRO 30220 y el Estatuto de la UNFV, se resuelve:
+
+ARTICULOS: Articulo 1o: Ordenar la constitucion del credito profesional de los profesionales detallados en la tabla adjunta.
+
+          Articulo 2o: Instruir a la Direccion Academica y la Oficina de Grados y Titulos para el registro de los respectivos titulos.
+
+          Articulo 3o: Los profesionales tendran que presentar los documentos originales de identidad para la emision del titulo.
+
+TEXTO DE CIERRE: Comuniquese a las instituciones emisoras de los expedientes, publiquese y archivese.
+
+SECRETARIO: Mg. Carlos Alberto Ramirez Rojas, Secretario General
+
+RECTORA: Dra. Elida Doris Rostan Astete, Rectora de la UNFV
+
+
+
+TABLA DE DATOS ESPECIFICA - TITULO PROFESIONAL (PROFESIONALES):
+
+-------------------------------------------------------------
+
+No. | Apellidos y Nombres | Exp. NRO | Especialidad
+
+1 | Ramirez Rojas, Carlos Alberto | 19870120 | Ingeniero de Sistemas
+
+2 | Gonzales Mejia, Lucia Yesenia | 19900515 | Ingeniero de Sistemas
+
+3 | Flores Cruz, Pedro Andres | 19850922 | Ingeniero Civil
+
+4 | Paredes Vazquez, Ana Karen | 19920210 | Ingeniero de Sistemas
+
+5 | Herrera Lozano, Juan Carlos | 19881130 | Ingeniero de Sistemas
+
+
+
+-------------------------------------------------------------------------------
+
+TIPO 3: REVISION DE TITULO (revision de titulo profesional)
+
+-------------------------------------------------------------------------------
+
+
+
+TITULO: RESOLUCION NRO 015901-2026-UNFV/R
+
+
+
+Campos comunes a llenar en el formulario:
+
+-----------------------------------------
+
+NRO DE RESOLUCION: 015901-2026-UNFV/R
+
+LEMA Y ANO: Por la que se revisa y confirma la congregacion de los títulos profesionales de los profesionales que citan.
+
+LUGAR Y FECHA: Lima, 14 de noviembre de 2026
+
+VISTOS: Los expedientes de revision de titulo NRO 2025-123456; el acta de revision academica NRO 101; el informe del Comite de Titulacion.
+
+CONSIDERANDOS: PRIMERO: Que los profesionales citados cuentan con la congregacion de sus titulos.
+
+              SEGUNDO: Que se confirma la vigencia de los títulos profesionales.
+
+PARRAFO PREVIO AL RESUELVE: Por lo expuesto, se resuelve:
+
+ARTICULOS: Articulo 1o: Confirmar la congregacion de los titulos.
+
+          Articulo 2o: Comunicar a la Direccion Academica.
+
+TEXTO DE CIERRE: Comuniquese y archivese.
+
+SECRETARIO: Mg. Carlos Alberto Ramirez Rojas, Secretario General
+
+RECTORA: Dra. Elida Doris Rostan Astete, Rectora de la UNFV
+
+
+
+TABLA DE DATOS ESPECIFICA - REVISION DE TITULO:
+
+-------------------------------------------------------------
+
+No. | Apellidos y Nombres | Codigo | Especialidad
+
+1 | Ramirez Rojas, Carlos Alberto | 19870120 | Ingeniero de Sistemas
+
+2 | Gonzales Mejia, Lucia Yesenia | 19900515 | Ingeniero de Sistemas
+
+3 | Flores Cruz, Pedro Andres | 19850922 | Ingeniero Civil
+
+4 | Paredes Vazquez, Ana Karen | 19920210 | Ingeniero de Sistemas
+
+5 | Herrera Lozano, Juan Carlos | 19881130 | Ingeniero de Sistemas
+
+
+
+-------------------------------------------------------------------------------
+TIPO 4: CONTRATACION DOCENTE (régimen CAS)
+-------------------------------------------------------------------------------
+
+TITULO: RESOLUCION NRO 016012-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+NRO DE RESOLUCION: 016012-2026-UNFV/R
+LEMA Y ANO: Por la que se contrata a los docentes que citan bajo régimen CAS para la Facultad de Educacion.
+LUGAR Y FECHA: Lima, 14 de noviembre de 2026
+VISTOS: Las hojas de vida y expedientes personales de los postulantes; el informe del Decano de la Facultad de Educacion; la autorizacion presupuestal de la Oficina de Administracion.
+CONSIDERANDOS: PRIMERO: Que la Facultad de Educacion requiere personal docente para cubrir las cargas horarias del semestre 2026-II.
+              SEGUNDO: Que los postulantes seleccionados cumplen con los requisitos academicos y profesionales establecidos en el Reglamento de Contratacion Docente.
+              TERCERO: Que se dispone del presupuesto institucional para financiar dichas contrataciones bajo el régimen CAS.
+PARRAFO PREVIO AL RESUELVE: Por lo expuesto, se resuelve:
+ARTICULOS: Articulo 1o: Contratar bajo el régimen CAS a los docentes detallados en la tabla adjunta, para la Facultad de Educacion, por el período académico 2026-II.
+          Articulo 2o: Las contrataciones entrarán en vigor a partir del 02 de noviembre de 2026 y finalizarán el 31 de enero de 2027.
+          Articulo 3o: Encargar a la Oficina de Recursos Humanos la elaboración de los contratos respectivos.
+TEXTO DE CIERRE: Comuniquese, dispónese y archívese.
+SECRETARIO: Mg. Carlos Alberto Ramirez Rojas, Secretario General
+RECTORA: Dra. Elida Doris Rostan Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECIFICA - CONTRATACION DOCENTE (DOCENTES):
+-------------------------------------------------------------
+No. | Apellidos y Nombres          | Correo institucional          | DNI        | Categoría docente | Condición de miembro
+1  | Diaz Rojas, Maria Jose       | m.diaz@unfv.edu.pe            | 45678901   | Asistente         | Planta docente
+2  | Garcia Perez, Carlos Alberto | c.garcia@unfv.edu.pe          | 78901234   | Auxiliar          | Planta docente
+3  | Medina Flores, Susan Elena   | s.medina@unfv.edu.pe            | 12345678   | Asistente         | Planta docente
+4  | Quispe Alcantara, Luis Miguel| l.quispe@unfv.edu.pe          | 34567890   | Auxiliar          | Planta docente
+5  | Rios Navarro, Patricia del Pilar | p.rios@unfv.edu.pe    | 56789012   | Asistente         | Planta docente
+
+-------------------------------------------------------------------------------
+TIPO 5: REACTIVACION ACADEMICA (reactualizacion de matrícula)
+-------------------------------------------------------------------------------
+
+TITULO: RESOLUCION NRO 016123-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+NRO DE RESOLUCION: 016123-2026-UNFV/R
+LEMA Y ANO: Por la que se dispone la reactivacion de matrícula académica a los alumnos que citan.
+LUGAR Y FECHA: Lima, 14 de noviembre de 2026
+VISTOS: Los expedientes académicos de los alumnos solicitantes; los informes de las Escuelas Profesionales correspondientes; el Reglamento de Régimen Académico Estudiantil de la UNFV.
+CONSIDERANDOS: PRIMERO: Que los alumnos señalados han presentado solicitud de reactivacion de matrícula académica dentro del plazo establecido.
+              SEGUNDO: Que cumplen con los requisitos academicos y administrativos para ser reincorporados a sus estudios universitarios.
+              TERCERO: Que no existen impedimentos academicos ni administrativos que obstaculicen su reactivacion.
+PARRAFO PREVIO AL RESUELVE: Por lo considerado, se resuelve:
+ARTICULOS: Articulo 1o: Disponer la reactivacion de matrícula académica a los alumnos detallados en la tabla adjunta, para el semestre académico 2026-II.
+          Articulo 2o: Los alumnos reactivados deberán matricularse en los cursos correspondientes dentro de los primeros diez (10) días hábiles del inicio del semestre.
+          Articulo 3o: Comuníquese a la Oficina de Registro Académico y a las respectivas Escuelas Profesionales para su cumplimiento.
+TEXTO DE CIERRE: Publíquese y archívese.
+SECRETARIO: Mg. Carlos Alberto Ramirez Rojas, Secretario General
+RECTORA: Dra. Elida Doris Rostan Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECIFICA - REACTIVACION ACADEMICA:
+--------------------------------------------
+Apellidos y Nombres           | Codigo     | Condición
+Quispe Huaman, Carmen Rosa    | 20190789   | Reactivacion por motivos personales
+Torres Mendoza, Luis Enrique  | 20181234   | Reactivacion academica
+Rojas Chavez, Jose Alejandro  | 20182345   | Reactivacion por traslado

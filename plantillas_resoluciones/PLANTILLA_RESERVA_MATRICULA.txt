@@ -1,0 +1,43 @@
+RESOLUCIÓN DECANAL Nº {NUMERO_RESOLUCION}-CF-FIIS-UNFV
+
+Lima, {FECHA_RESOLUCION}
+
+Visto, el Proveído N° {NUM_PROVEIDO}-D-FIIS-UNFV con fecha de {FECHA_PROVEIDO}, mediante el cual el Decano de la Facultad de Ingeniería Industrial y de Sistemas deriva vía S.T.D. a la Secretaría Académica el expediente con asunto Reserva de matrícula del periodo académico {PERIODO_ACADEMICO} a favor de {CANTIDAD_ALUMNOS} alumnos de la Escuela Profesional de {NOM_ESCUELA}, a fin de que sea aprobado en Consejo de Facultad en su próxima sesión; y
+
+CONSIDERANDO:
+
+Que, la Ley Nº 30220, Ley Universitaria, en su Art. 67º establece que “El Consejo de Facultad es el órgano de gobierno de la Facultad. La conducción y su dirección le corresponden al Decano”; asimismo, el Art. 70° de la citada norma y el Art. 157° del Estatuto regulan las atribuciones del Decano, señalando esta última disposición en su inciso c) que le corresponde “dirigir académicamente a la Facultad a través de los directores de los departamentos académicos, direcciones de escuelas profesionales y unidades de posgrado”; de igual modo, el Art. 144° del Reglamento General de la Universidad, aprobado mediante Resolución R. N°6378-2019-CU-UNFV de fecha 10 de octubre de 2019, regula en concordancia dichas atribuciones;
+
+Que, de acuerdo a lo prescrito en el numeral 155.1) del Art. 155º del Estatuto de la Universidad Nacional Federico Villarreal, aprobado por Resolución Nº004-2015-AE-UNFV del 08.01.2015 y promulgado mediante Resolución R. N°7122-2015-UNFV de fecha 09.01.2015, señala que: “El Decano es la máxima autoridad ejecutiva del Gobierno de la Facultad. Representa a la Facultad ante el Consejo Universitario y Asamblea Universitaria, conforme lo dispone el presente Estatuto”;
+
+Que, mediante Resolución R. N.°6378-2019-CU-UNFV de fecha 10.10.2019, se aprobó el Reglamento General de la Universidad Nacional Federico Villarreal, cuyo Título II, referido al Régimen Académico, en su Art. 26° establece que “la reserva de matrícula es el acto académico-administrativo mediante el cual el estudiante solicita posponer la matrícula por un año académico inmediato, por razones debidamente sustentadas”; asimismo, en su Art. 46° precisa que “los aspectos específicos de la reserva de matrícula se regulan en el Reglamento Académico de la Universidad”;
+
+Que, el numeral 1.6 del artículo IV del Título Preliminar de la Ley N°27444, Ley del Procedimiento Administrativo General, reconoce el principio de informalismo, en virtud del cual las normas procedimentales deben interpretarse de manera favorable a la admisión y decisión final de las pretensiones de los administrados, evitando perjuicios y asegurando que, en el presente caso, los estudiantes no se vean afectados por formalidades;
+
+Que, con Resolución R. N°4620-2025-CU-UNFV de fecha 17.01.2025 se aprueba el Calendario Académico de Pre Grado 2025, Semestre Académico I, II y Período Académico Anual de la Universidad Nacional Federico Villarreal, conforme y en los términos que señala el documento anexo, en el cual establece, entre otras fechas, la Reserva de Matrícula desde el 01.09.2025 hasta el 12.09.2025 para el segundo semestre 2025-II;
+
+Que, mediante FUT de fecha {FECHA_FUT}, los estudiantes {LISTA_ALUMNOS}, solicitan al Decano de la Facultad de Ingeniería Industrial y de Sistemas se les autorice la Reserva de matrícula para el periodo académico {PERIODO_ACADEMICO}, por motivos familiares, económicos, entre otros;
+
+Que, con Oficio N° {NUMEROS_OFICIOS}-EPII-FIIS-UNFV de fecha {FECHA_OFICIO}, el director de la Escuela Profesional de {NOM_ESCUELA} remite al Decano de la Facultad de Ingeniería Industrial y de Sistemas la solicitud realizada por los alumnos {LISTA_ALUMNOS}, manifestando que los recurrentes han cumplido con las normas académicas vigentes de la Universidad Nacional Federico Villarreal; en tal sentido, considera procedente la reserva de matrícula para el periodo académico {PERIODO_ACADEMICO}, por lo que solicita que el expediente sea puesto a consideración del Consejo de Facultad para su aprobación;
+
+Que, el Consejo de Facultad, en su Sesión {TIPO_SESSION} N° {NUM_SESSION}, llevada a cabo el día {FECHA_SESION}, acordó aprobar la Reserva de Matrícula para el periodo académico {PERIODO_ACADEMICO} a favor de los estudiantes {LISTA_ALUMNOS}, incursos en el oficio mencionado en el considerando precedente, en atención a lo solicitado por el director de la Escuela Profesional de {NOM_ESCUELA} y, en concordancia con la normativa vigente en la Universidad Nacional Federico Villarreal, en consecuencia, emítase el acto resolutivo correspondiente; y
+
+De conformidad con la Ley Universitaria Nº30220, la Ley N°27444, el Estatuto, el Reglamento General y las normas académicas vigentes de la Universidad Nacional Federico Villarreal;
+
+SE RESUELVE:
+
+ARTÍCULO PRIMERO.- AUTORIZAR la Reserva de matrícula para el periodo académico {PERIODO_ACADEMICO} a favor de los siguientes estudiantes:
+
+{TABLA_RESERVA_MATRICULA}
+
+ARTÍCULO SEGUNDO.- ELÉVESE la presente Resolución al Vicerrectorado Académico para su conocimiento y aprobación en concordancia con las normas académicas vigentes en esta Casa de Estudios Superiores.
+
+ARTÍCULO TERCERO.- La Oficina Central de Registros Académicos y la Escuela Profesional de {NOM_ESCUELA} de la Facultad de Ingeniería Industrial y de Sistemas adoptarán las medidas pertinentes para el cumplimiento de la presente resolución.
+
+Regístrese, Comuníquese y Archívese;
+
+{FIRMAS}
+
+{INICIALES}
+
+NT: {NUMERO_TRAMITE}

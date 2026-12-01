@@ -1,0 +1,52 @@
+# Control de versiones
+.git/
+.gitignore
+.gitattributes
+
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Variables de entorno y datos locales
+.env
+*.env
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+datos/
+digitalizacion.db
+
+# Documentos y herramientas locales
+documentos_generados/
+herramientas/
+tmp_*
+*.tmp
+*.log
+
+# Proyecto auxiliar y archivos de práctica
+sesiones/
+pract.py
+fb.html
+registros.json
+
+# Frontend / Node
+node_modules/
+.angular/
+dist/
+*.tsbuildinfo
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

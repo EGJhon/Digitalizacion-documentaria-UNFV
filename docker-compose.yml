@@ -1,9 +1,37 @@
 services:
   web:
     build: .
+    container_name: digitalizacion-unfv
+    restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
+      # Los PDFs generados y la base SQLite se conservan entre reinicios
       - ./documentos_generados:/app/documentos_generados
-    env_file:
-      - .env
+      - ./datos:/app/datos
+    environment:
+      # Si existe un archivo .env en la carpeta del proyecto, Compose toma sus
+      # valores automaticamente. Si no existe, se usan estos valores por defecto.
+      SECRET_KEY: ${SECRET_KEY:-clave-local-de-desarrollo-cambiar-en-produccion}
+      APP_ADMIN_USERNAME: ${APP_ADMIN_USERNAME:-admin}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-admin123}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}
+      DB_SERVER: ${DB_SERVER:-}
+      DB_USER: ${DB_USER:-}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      DB_NAME: ${DB_NAME:-}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/datos/digitalizacion.db}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b-instruct-q8_0}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-nvidia/nemotron-3.5-lightning-30b-a3b}
+      NVIDIA_REASONING_EFFORT: ${NVIDIA_REASONING_EFFORT:-none}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
+      # Vacio en Linux: usar poppler-utils / wkhtmltopdf instalados en el contenedor
+      POPPLER_PATH: ""
+      WKHTMLTOPDF_PATH: ""
+    extra_hosts:
+      # Permite que el contenedor vea Ollama en el host (Windows y Linux)
+      - "host.docker.internal:host-gateway"

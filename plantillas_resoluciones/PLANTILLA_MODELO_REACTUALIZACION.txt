@@ -1,0 +1,39 @@
+RESOLUCIÓN DECANAL Nº {ID_RESOLUCION}-CF-FIIS-UNFV
+
+Lima, {FECHA_RESOLUCION}
+
+Vistos, los Proveídos {TODOS_PROVEIDOS}, todos de fecha {FECHA_PROVEIDO}, mediante los cuales, el decano de la Facultad de Ingeniería Industrial y de Sistemas, deriva (vía S.T.D.) a la Secretaría Académica, los expedientes de Reactualización de Matrícula para el año académico {PERIODO_ACADEMICO}, a fin de que se eleve al Consejo de Facultad y se emita la Resolución Decanal correspondiente; y
+
+CONSIDERANDO:
+
+Que, la Ley Universitaria Nº30220 en su Art. 67º establece que: “El Consejo de Facultad es el órgano de gobierno de la Facultad. La conducción y su dirección le corresponden al Decano…”, otorgándole atribuciones de acuerdo al Art. 70° de la citada ley, así como, al Art. 157° del Estatuto, y el Art. 144° del Reglamento General de la Universidad, aprobado mediante Resolución R. N°6378-2019-CU-UNFV de fecha 10.10.2019;
+
+Que, de acuerdo a lo prescrito en el numeral 155.1 del Art. 155º del Estatuto de la Universidad Nacional Federico Villarreal, aprobado por Resolución Nº004-2015-AE-UNFV del 08.01.2015 y promulgado mediante Resolución R. N°7122-2015-UNFV de fecha 09.01.2015, señala que: “El Decano es la máxima autoridad ejecutiva del Gobierno de la Facultad. Representa a la Facultad ante el Consejo Universitario y Asamblea Universitaria, conforme lo dispone el presente Estatuto”;
+
+Que, mediante Resolución R N°6152-2025-CU-UNFV de fecha 24.12.2025, se aprueba el Reglamento Académico de Pregrado de la Universidad Nacional Federico Villarreal y sus Modificatorias, señalando en su Artículo 55° Reactualización de Matricula en Pregrado “La reactualización de matrícula es un proceso que permite la matrícula de un estudiante que ha descontinuado sus estudios durante uno o varios periodos lectivos. Se autoriza con resolución de Consejo de Facultad hasta por 02 veces en un máximo de 6 años”;
+
+Que, mediante Resolución R. N°6119-2025-CU-UNFV de fecha 12.12.2025 se aprueba el Calendario Académico de Pregrado 2026 (Semestre Académico I, II) de la Universidad Nacional Federico Villarreal, que establece los plazos, entre otros, para el trámite de Reactualización de Matrícula para el año académico 2026 hasta el 23.02.2026;
+
+Que, con Formulario Único de Trámite (FUT) de fechas dentro de lo estipulado en el calendario académico, los Sres. {ALUMNOS}, respectivamente, alumnos de la Escuela Profesional de {ID_ESCUELA}, SOLICITAN la Reactualización de Matrícula al decano de la Facultad de Ingeniería Industria y de Sistemas, argumentando impedimentos laborales, de salud y familiares para continuar sus estudios que ahora desean continuar;
+
+Que, con Oficios {TODOS_LOS_OFICIOS} de fecha {FECHA_OFICIO}, el director de la Escuela Profesional de Ingeniería de Sistemas constata que la situación de los Sres. {ALUMNOS}, se encuentra inmersa en el Art. 55° del Reglamento General de la Universidad aprobado mediante Resolución R. Nº 6152-2025-CU-UNFV de fecha 24.12.2025 que señala que “La Reactualización de matrícula es un proceso que permite la matrícula de un estudiante que ha descontinuado sus estudios uno o varios periodos lectivos. Se autoriza con resolución de Consejo de Facultad hasta 02 veces en un máximo de 6 años”, recomendando la procedencia de la solicitud y la emisión del acto administrativo respectivo;
+
+Que, el Consejo de Facultad, en su Sesión Ordinaria N°03-2026 de fecha 31.03.2026, acordó aprobar la Reactualización de Matrícula a favor de los alumnos {ALUMNOS}, estudiantes de la Escuela Profesional de {ID_ESCUELA}; en consecuencia, corresponde expedir la presente Resolución Decanal que formalice dicho acuerdo, autorizando su Reactualización de Matrícula para el año académico {PERIODO_ACADEMICO}; y
+
+De conformidad con la Ley Universitaria Nº 30220, la Ley de Procedimientos Administrativos General, el Estatuto, Reglamento General y demás normas aplicables de la Universidad Nacional Federico Villarreal;
+
+SE RESUELVE:
+
+ARTICULO PRIMERO. – Autorizar la Reactualización de Matrícula para el año académico 2026, a favor de los estudiantes {ALUMNOS} de la Facultad de Ingeniería Industrial y de Sistemas, por las razones expuestas en la parte considerativa de la presente Resolución y en mérito a lo dispuesto en el Art. 55° del Reglamento General y del Art. 25° del Reglamento Académico de Pre Grado de la Universidad Nacional Federico Villarreal, según se detalla:
+
+{TABLA}
+
+ARTICULO SEGUNDO. – La Oficina Central de Registros Académicos, la Escuela Profesional de Ingeniería de Sistemas de la Facultad de Ingeniería Industrial y de Sistemas, adoptarán las medidas pertinentes para dar cumplimiento a la presente resolución.
+
+Regístrese, Comuníquese y Archívese;
+
+{FIRMAS}
+
+{INICIALES}
+
+NT: {NUMERO_TRAMITE}

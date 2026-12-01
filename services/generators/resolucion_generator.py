@@ -1,10 +1,11 @@
 import os
 import pdfkit
+from config import BASE_DIR, wkhtmltopdf_config
 from jinja2 import Environment, FileSystemLoader
 from datetime import datetime
 
 # Configurar Jinja2
-env = Environment(loader=FileSystemLoader("templates"))
+env = Environment(loader=FileSystemLoader(str(BASE_DIR / "templates")))
 
 def format_datos(datos: dict) -> dict:
     d = dict(datos)
@@ -63,8 +64,8 @@ def generar_pdf(datos: dict, id_maestro: int, output_dir: str) -> str:
     }
     
     try:
-        pdfkit.from_string(html_out, pdf_path, options=options)
+        pdfkit.from_string(html_out, pdf_path, options=options, configuration=wkhtmltopdf_config())
     except Exception as e:
-        print(f"Advertencia: No se pudo generar el PDF. Error: {e}")
+        raise RuntimeError(f"No se pudo generar el PDF: {e}") from e
         
     return pdf_path

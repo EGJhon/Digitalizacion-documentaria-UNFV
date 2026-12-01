@@ -102,3 +102,11 @@ class LogAuditoria(Base):
     detalles = Column(Text, nullable=True)
 
     usuario = relationship("User", back_populates="logs")
+
+class ResolucionPlantilla(Base):
+    __tablename__ = "resolucion_plantilla"
+    id = Column(Integer, primary_key=True, index=True)
+    maestro_id = Column(Integer, ForeignKey("documento_maestro.id"), unique=True, nullable=False)
+    tipo_tramite = Column(String(50), nullable=False)
+    datos_json = Column(Text, nullable=False)
+

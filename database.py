@@ -1,4 +1,5 @@
 import os
+from config import BASE_DIR
 import urllib
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -15,7 +16,7 @@ if db_server:
     SQLALCHEMY_DATABASE_URL = f"mssql+pyodbc:///?odbc_connect={params}"
 else:
     # Fallback a SQLite si no hay DB_SERVER configurado
-    SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./digitalizacion.db")
+    SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{(BASE_DIR / 'digitalizacion.db').as_posix()}"
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL, 

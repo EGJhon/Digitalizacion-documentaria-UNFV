@@ -1,0 +1,247 @@
+================================================================================
+EJEMPLOS DE LLENADO - RESOLUCIONES POR TRÁMITE
+Sistema de Digitalización Documental - UNFV
+================================================================================
+
+Este archivo contiene ejemplos realistas y ficticios para cada tipo de
+resolución por trámite. Cada bloque muestra el TÍTULO primero, seguido de
+los campos comunes del formulario y, al final, la TABLA DE DATOS específica
+para ese tipo de trámite (cada tipo tiene columnas diferentes).
+
+-------------------------------------------------------------------------------
+TIPO 1: EXPEDITO (otorgamiento de grado de Bachiller)
+-------------------------------------------------------------------------------
+
+TÍTULO: RESOLUCIÓN N° 015432-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+N° de Resolución: 015432-2026-UNFV/R
+Lema y Año: Por la que se otorga el grado académico de Bachiller con
+            mención en Educación Inicial a los alumnos que citan.
+Lugar y Fecha: Lima, 14 de noviembre de 2026
+Vistos: El expediente académico N° 2024-089123; el acta de examen de
+        grado N° 456 del 10 de noviembre de 2026; el informe del Jefe
+        de la Oficina de Grados y Títulos.
+Considerandos: PRIMERO: Que los alumnos señalados han cumplido con
+               todos los requisitos académicos del Reglamento de Grados
+               y Títulos de la UNFV.
+               SEGUNDO: Que han aprobado satisfactoriamente la
+               sustentación de su tesis de grado ante el jurado.
+               TERCERO: Que consta la cancelación de los derechos de
+               titulación correspondientes al año 2026.
+Párrafo previo al Resuelve: Por todo lo expuesto, y en uso de las
+                            facultades que confiere la Ley Universitaria
+                            N° 30220 y el Estatuto de la UNFV, se
+                            resuelve:
+Artículos: Artículo 1°: Otorgar el grado académico de Bachiller con
+           mención en Educación Inicial a los alumnos detallados en la
+           tabla adjunta.
+           Artículo 2°: Ordenar a la Oficina de Grados y Títulos
+           inscribir dichos grados en el Libro de Registro y emitir los
+           títulos profesionales.
+           Artículo 3°: La presente resolución se publica y entra en
+           vigencia a partir de su aprobación por el Consejo
+           Universitario.
+Texto de cierre: Comuníquese, publíquese y archívese.
+Secretario: Mg. Carlos Alberto Ramírez Rojas, Secretario General
+Rectora: Dra. Elida Doris Rostán Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECÍFICA - EXPEDITO (BACHILLERES):
+--------------------------------------------------
+N° | Apellidos y Nombres          | Exp. N°    | Folios | Especialidad
+1  | García López, Ana María      | 20190456   | 142    | Educación Inicial
+2  | Torres Mendoza, Luis Enrique | 20181234   | 138    | Educación Inicial
+3  | Quispe Huamán, Carmen Rosa   | 20190789   | 145    | Educación Inicial
+4  | Rojas Chávez, José Alejandro | 20182345   | 140    | Educación Inicial
+5  | Flores Díaz, María Fernanda  | 20190123   | 139    | Educación Inicial
+
+-------------------------------------------------------------------------------
+TIPO 2: TÍTULO PROFESIONAL (otorgamiento de título profesional)
+-------------------------------------------------------------------------------
+
+TÍTULO: RESOLUCIÓN N° 015789-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+N° de Resolución: 015789-2026-UNFV/R
+Lema y Año: Por la que se otorga el título profesional de Ingeniero
+            de Sistemas a los profesionales que citan.
+Lugar y Fecha: Lima, 14 de noviembre de 2026
+Vistos: El expediente de titulación N° 2025-112233; el acta de
+        sustentación de tesis N° 789 del 12 de noviembre de 2026; el
+        informe del Decano de la Facultad de Ingeniería de Sistemas.
+Considerandos: PRIMERO: Que los profesionales señalados han obtenido
+               el grado de Bachiller y cumplen con el requisito de
+               suficiencia en idioma inglés.
+               SEGUNDO: Que han sustentado y aprobado su tesis o
+               trabajo de investigación ante el jurado calificador.
+               TERCERO: Que se encuentra cancelada la totalidad de los
+               derechos de grado y titulación.
+Párrafo previo al Resuelve: Por lo expuesto, y haciendo uso de las
+                            atribuciones legales y estatutarias, se
+                            resuelve:
+Artículos: Artículo 1°: Otorgar el título profesional de Ingeniero de
+           Sistemas a los profesionales listados en la tabla adjunta,
+           autorizándolos para el ejercicio de la profesión en todo el
+           territorio nacional.
+           Artículo 2°: Instructar a la Oficina de Grados y Títulos
+           para que registre los títulos en el Libro correspondiente y
+           entregue los diplomas respectivos.
+           Artículo 3°: Dispónese la publicación de la presente
+           resolución en el diario oficial y el boletín de la UNFV.
+Texto de cierre: Comuníquese, publíquese y deseábase.
+Secretario: Mg. Carlos Alberto Ramírez Rojas, Secretario General
+Rectora: Dra. Elida Doris Rostán Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECÍFICA - TÍTULO PROFESIONAL (BACHILLERES):
+-------------------------------------------------------------
+N° | Apellidos y Nombres          | Exp. N°    | Modalidad      | Folios | Especialidad
+1  | Sánchez Valverde, Pedro José | 20170987   | Tesis          | 156    | Ingeniería de Sistemas
+2  | Meza Cárdenas, Lucia Beatriz | 20171122   | Tesis          | 161    | Ingeniería de Sistemas
+3  | Paredes Ríos, Miguel Ángel   | 20165543   | Trabajo de Investigación | 149 | Ingeniería de Sistemas
+4  | Calderón Flores, Gabriela    | 20172233   | Tesis          | 158    | Ingeniería de Sistemas
+5  | Huamaní Sullca, Roberto      | 20169988   | Tesis          | 153    | Ingeniería de Sistemas
+
+-------------------------------------------------------------------------------
+TIPO 3: RESERVA DE MATRÍCULA
+-------------------------------------------------------------------------------
+
+TÍTULO: RESOLUCIÓN N° 015901-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+N° de Resolución: 015901-2026-UNFV/R
+Lema y Año: Por la que se autoriza la reserva de matrícula a los
+            alumnos que citan.
+Lugar y Fecha: Lima, 14 de noviembre de 2026
+Vistos: Las solicitudes de reserva de matrícula presentadas por los
+        alumnos interesados; los documentos justificativos de fuerza
+        mayor o motivos de salud presentados; el informe de la Oficina
+        de Registro Académico.
+Considerandos: PRIMERO: Que los alumnos señalados han presentado
+               solicitud fundamentada de reserva de matrícula por
+               motivos debidamente justificados.
+               SEGUNDO: Que se encuentra acreditada la imposibilidad
+               temporal de continuar con sus estudios académicos por
+               causas de fuerza mayor o razones de salud.
+               TERCERO: Que el Reglamento de Régimen Académico
+               Estudiantil autoriza la reserva de matrícula bajo los
+               términos establecidos.
+Párrafo previo al Resuelve: Por todo lo considerado, se resuelve:
+Artículos: Artículo 1°: Autorizar la reserva de matrícula por un
+           periodo académico de dos (2) semestres a los alumnos
+           detallados en la tabla adjunta, a contar del semestre
+           2026-II.
+           Artículo 2°: Los alumnos beneficiados deberán presentar
+           la documentación de reactivación de matrícula dentro de los
+           primeros quince (15) días hábiles del semestre 2027-I.
+           Artículo 3°: Comuníquese a la Oficina de Registro Académico
+           para los efectos pertinentes.
+Texto de cierre: Publíquese y archívese.
+Secretario: Mg. Carlos Alberto Ramírez Rojas, Secretario General
+Rectora: Dra. Elida Doris Rostán Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECÍFICA - RESERVA DE MATRÍCULA:
+-------------------------------------------------
+Apellidos y Nombres           | Código     | Condición
+López Quispe, María Elena     | 20201234   | Motivos de salud
+Castañeda Ruiz, Juan Carlos   | 20198765   | Fuerza mayor (traslado familiar)
+Alva Medina, Patricia         | 20210012   | Motivos de salud
+
+-------------------------------------------------------------------------------
+TIPO 4: CONTRATACIÓN DOCENTE (régimen CAS)
+-------------------------------------------------------------------------------
+
+TÍTULO: RESOLUCIÓN N° 016012-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+N° de Resolución: 016012-2026-UNFV/R
+Lema y Año: Por la que se contrata a los docentes que citan bajo
+            régimen CAS para la Facultad de Educación.
+Lugar y Fecha: Lima, 14 de noviembre de 2026
+Vistos: Las hojas de vida y expedientes personales de los
+        postulantes; el informe del Decano de la Facultad de
+        Educación; la autorización presupuestal de la Oficina de
+        Administración.
+Considerandos: PRIMERO: Que la Facultad de Educación requiere
+               personal docente para cubrir las cargas horarias del
+               semestre 2026-II.
+               SEGUNDO: Que los postulantes seleccionados cumplen
+               con los requisitos académicos y profesionales
+               establecidos en el Reglamento de Contratación Docente.
+               TERCERO: Que se dispone del presupuesto institucional
+               para financiar dichas contrataciones bajo el régimen
+               CAS.
+Párrafo previo al Resuelve: Por lo expuesto, se resuelve:
+Artículos: Artículo 1°: Contratar bajo el régimen CAS a los docentes
+           detallados en la tabla adjunta, para la Facultad de
+           Educación, por el período académico 2026-II.
+           Artículo 2°: Las contrataciones entrarán en vigor a partir
+           del 02 de noviembre de 2026 y finalizarán el 31 de enero
+           de 2027.
+           Artículo 3°: Encargar a la Oficina de Recursos Humanos la
+           elaboración de los contratos respectivos.
+Texto de cierre: Comuníquese, dispónese y archívese.
+Secretario: Mg. Carlos Alberto Ramírez Rojas, Secretario General
+Rectora: Dra. Elida Doris Rostán Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECÍFICA - CONTRATACIÓN DOCENTE (DOCENTES):
+-------------------------------------------------------------
+N° | Apellidos y Nombres          | Correo institucional          | DNI        | Categoría docente | Condición de miembro
+1  | Díaz Rojas, María José       | m.diaz@unfv.edu.pe            | 45678901   | Asistente         | Planta docente
+2  | García Pérez, Carlos Alberto | c.garcia@unfv.edu.pe          | 78901234   | Auxiliar          | Planta docente
+3  | Medina Flores, Susan Elena   | s.medina@unfv.edu.pe          | 12345678   | Asistente         | Planta docente
+4  | Quispe Alcántara, Luis Miguel| l.quispe@unfv.edu.pe          | 34567890   | Auxiliar          | Planta docente
+5  | Ríos Navarro, Patricia del Pilar | p.rios@unfv.edu.pe        | 56789012   | Asistente         | Planta docente
+
+-------------------------------------------------------------------------------
+TIPO 5: REACTUALIZACIÓN (reactualización de matrícula académica)
+-------------------------------------------------------------------------------
+
+TÍTULO: RESOLUCIÓN N° 016123-2026-UNFV/R
+
+Campos comunes a llenar en el formulario:
+-----------------------------------------
+N° de Resolución: 016123-2026-UNFV/R
+Lema y Año: Por la que se dispone la reactualización de matrícula
+            académica a los alumnos que citan.
+Lugar y Fecha: Lima, 14 de noviembre de 2026
+Vistos: Los expedientes académicos de los alumnos solicitantes; los
+        informes de las Escuelas Profesionales correspondientes; el
+        Reglamento de Régimen Académico Estudiantil de la UNFV.
+Considerandos: PRIMERO: Que los alumnos señalados han presentado
+               solicitud de reactualización de matrícula académica
+               dentro del plazo establecido.
+               SEGUNDO: Que cumplen con los requisitos académicos y
+               administrativos para ser reincorporados a sus estudios
+               universitarios.
+               TERCERO: Que no existen impedimentos académicos ni
+               administrativos que obstaculicen su reactualización.
+Párrafo previo al Resuelve: Por lo considerado, se resuelve:
+Artículos: Artículo 1°: Disponer la reactualización de matrícula
+           académica a los alumnos detallados en la tabla adjunta, para
+           el semestre académico 2026-II.
+           Artículo 2°: Los alumnos reactivados deberán matricularse en
+           los cursos correspondientes dentro de los primeros diez (10)
+           días hábiles del inicio del semestre.
+           Artículo 3°: Comuníquese a la Oficina de Registro Académico
+           y a las respectivas Escuelas Profesionales para su
+           cumplimiento.
+Texto de cierre: Publíquese y archívese.
+Secretario: Mg. Carlos Alberto Ramírez Rojas, Secretario General
+Rectora: Dra. Elida Doris Rostán Astete, Rectora de la UNFV
+
+TABLA DE DATOS ESPECÍFICA - REACTUALIZACIÓN:
+--------------------------------------------
+Apellidos y Nombres           | Código     | Condición
+Quispe Huamán, Carmen Rosa    | 20190789   | Reactualización por motivos personales
+Torres Mendoza, Luis Enrique  | 20181234   | Reactualización académica
+Rojas Chávez, José Alejandro  | 20182345   | Reactualización por traslado
+
+================================================================================
+NOTA: Este archivo contiene solo ejemplos con datos de ejemplo y ficticios.
+      Para generar una resolución real, complete los campos mediante el
+      formulario del sistema en http://127.0.0.1:8000/
+================================================================================

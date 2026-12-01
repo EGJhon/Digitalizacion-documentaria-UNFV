@@ -1,0 +1,51 @@
+RESOLUCIÓN DECANAL Nº {NUMERO_RESOLUCION}-CF-FIIS-UNFV
+
+Lima, {FECHA_RESOLUCION}
+
+Visto, el Proveído N.° {NUM_PROVEIDO}-D-FIIS-UNFV de fecha {FECHA_PROVEIDO}, mediante el cual el Decano de la Facultad de Ingeniería Industrial y de Sistemas deriva (vía S.T.D.) a la Secretaría Académica el Expediente de Cronograma del Concurso Público de Contratación Docente {PERIODO_ACADEMICO1}, a fin de que se emita el acto resolutivo correspondiente; y
+
+CONSIDERANDO:
+
+Que, la Ley Universitaria N.º 30220 en su Art. 67° establece que: "El Consejo de Facultad es el órgano de gobierno de la Facultad. La conducción y su dirección le corresponden al Decano…", otorgándole atribuciones de acuerdo al Art. 70° de la citada ley, así como al Art.157° del Estatuto y el Art. 144° del Reglamento General de la Universidad, aprobado mediante Resolución R. N.º 6378-2019-CU-UNFV de fecha 10.10.2019;
+
+Que, de acuerdo a lo prescrito en el numeral 155.1) del Art. 155º del Estatuto de la Universidad Nacional Federico Villarreal, aprobado por Resolución N.º 004-2015-AE-UNFV del 08.01.2015 y promulgado mediante Resolución R. N.º 7122-2015-UNFV de fecha 09.01.2015, señala que: "El Decano es la máxima autoridad ejecutiva del Gobierno de la Facultad. Representa a la Facultad ante el Consejo Universitario y Asamblea Universitaria, conforme lo dispone el presente Estatuto";
+
+Que, el Estatuto de esta Casa de Estudios Superiores, aprobado mediante Resolución R. N.º 7122-2015-UNFV de fecha 09.01.2015, en su Título VII, Capítulo 2, Art. 153°, establece las atribuciones del Consejo de Facultad, principalmente en el inciso u): "Conformar las comisiones permanentes y especiales";
+
+Que, la Ley Universitaria N.º 30220 establece en su Art. 80° inciso 80.3 docentes contratados: "Contratados: que prestan servicios a plazo determinado en los niveles y condiciones que fija el respectivo contrato". Asimismo, el Art. 82° señala: "Para el ejercicio de la docencia universitaria, como docente ordinario y contratado, es obligatorio poseer el grado correspondiente según el nivel de enseñanza...";
+
+Que, con Resolución R. N.º 7329-2020-CU-UNFV de fecha 25.05.2020, se modifica el artículo 144° del Reglamento General de la Universidad, estableciendo en su inciso h): "aprobar los protocolos para el desarrollo de las sesiones virtuales de Consejo Universitario y Consejo de Facultad";
+
+Que, mediante Resolución R. N.º 4765-2025-CU-UNFV de fecha 13.02.2025, se modifica el Reglamento de Contratación Docente de la Universidad Nacional Federico Villarreal, aprobado mediante Resolución R. N.º 3432-2024-CU-UNFV, incorporando las modificaciones establecidas por el D.S. N.º 164-2024-EF y actualizando los artículos 14°, 15°, 22° y 27° del citado Reglamento;
+
+Que, mediante Resolución R. N.º 1805-2023-CU-UNFV de fecha 31.05.2023, se aprueba el Protocolo del Proceso de Contratación Docente de la Universidad Nacional Federico Villarreal;
+
+Que, mediante Resolución N.º 5289-2025-CU-UNFV de fecha 12.06.2025, se aprueba el Plan Operativo Institucional (POI) Multianual 2026-2028 de la Universidad Nacional Federico Villarreal;
+
+Que, con Resolución R. N.º 6664-2026-CU-UNFV de fecha 17.04.2026, se aprueba el Cronograma del Concurso Público de Contratación Docente 2026 y el Cuadro de Distribución de Plazas del Concurso Público de Contratación Docente 2026 (Segunda Convocatoria);
+
+Que, con Proveído N.° {NUM_PROVEIDO}-D-FIIS de fecha {FECHA_PROVEIDO}, el Decano de la Facultad de Ingeniería Industrial y de Sistemas remite el Oficio N.° {NUMEROS_OFICIOS}-VRAC-UNFV de fecha {FECHA_OFICIO}, mediante el cual se informa que el Consejo Universitario, en su Sesión {TIPO_SESSION1} N.º {NUM_SESSION1} de fecha {FECHA1}, acordó aprobar el Cronograma del Concurso Público de Contratación Docente {PERIODO_ACADEMICO} Convocatoria;
+
+Que, el Consejo de Facultad, en su Sesión {TIPO_SESSION} Virtual N.º {NUM_SESSION}, llevada a cabo el {FECHA_SESION}, acordó conformar la Comisión para el proceso de Contratación Docente para el período académico {PERIODO_ACADEMICO1}, que estará integrada por {MIEMBROS}; en consecuencia, corresponde emitir el acto resolutivo correspondiente en cumplimiento de la normativa vigente en esta Casa de Estudios Superiores;
+
+De conformidad con la Ley Universitaria N.º 30220, el Estatuto, el Reglamento General y las normas académicas vigentes de la Universidad Nacional Federico Villarreal;
+
+SE RESUELVE:
+
+ARTÍCULO PRIMERO. – APROBAR la conformación de la Comisión para el proceso de Contratación Docente {PERIODO_ACADEMICO1} de la Facultad de Ingeniería Industrial y de Sistemas, que estará integrada por los docentes que se consignan en el cuadro adjunto, en mérito a lo establecido en las normas académicas señaladas en la parte considerativa de la presente resolución, según el siguiente detalle:
+
+{TABLA}
+
+ARTÍCULO SEGUNDO. – La Comisión estará encargada de planificar, organizar, dirigir y supervisar el proceso de Contratación de Docentes, estableciendo los requisitos que deben tener los expedientes de los postulantes, de acuerdo con el Reglamento del Proceso de Contratación Docente de la Universidad Nacional Federico Villarreal, aprobado mediante Resolución R. N.º 3432-2024-CU-UNFV de fecha 02.05.2025. Asimismo, los señores docentes designados en la referida comisión informarán al señor Decano sobre el resultado de su función.
+
+ARTÍCULO TERCERO. – Elévese la presente resolución al Vicerrectorado Académico para su conocimiento y ratificación, conforme establecen las normas académicas vigentes en la Universidad Nacional Federico Villarreal.
+
+ARTÍCULO CUARTO. – Los Departamentos Académicos y las Escuelas Profesionales de la Facultad de Ingeniería Industrial y de Sistemas adoptarán las medidas pertinentes para dar cumplimiento a la presente resolución.
+
+Regístrese, Comuníquese y Archívese;
+
+{FIRMAS}
+
+{INICIALES}
+
+NT: {NUMERO_TRAMITE}

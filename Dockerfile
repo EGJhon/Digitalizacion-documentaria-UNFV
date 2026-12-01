@@ -21,6 +21,9 @@ RUN curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
 
 WORKDIR /app
 
+# Carpetas de trabajo (se sobrescriben con los volumenes de docker-compose)
+RUN mkdir -p /app/documentos_generados /app/datos
+
 COPY requirements.txt .
 # Instalamos la versión CPU de PyTorch primero para evitar que descargue ~3GB de CUDA.
 # Forzamos >= 2.6.0 para evitar el error de vulnerabilidad de carga de pesos (CVE-2025-32434)

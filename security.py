@@ -1,11 +1,14 @@
 import jwt
+import config
 import os
 from datetime import datetime, timedelta
 from fastapi import HTTPException, status
 
 SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = os.getenv("ALGORITHM")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES")) # 24 hours
+if not SECRET_KEY:
+    raise RuntimeError("Configura SECRET_KEY en .env; ejecuta iniciar-local.ps1 para crearlo.")
+ALGORITHM = os.getenv("ALGORITHM", "HS256")
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None):
     to_encode = data.copy()

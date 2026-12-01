@@ -5,7 +5,6 @@ __pycache__/
 .Python
 env/
 venv/
-.env/
 .venv/
 ENV/
 build/
@@ -16,12 +15,41 @@ dist/
 # Variables de Entorno y Configuración Sensible
 .env
 *.env
-
-
+!.env.example
 
 # Archivos y documentos generados por la aplicación
 documentos_generados/*
 !documentos_generados/.gitkeep
+
+# Herramientas locales (wkhtmltopdf y Poppler portables)
+herramientas/
+
+# Proyecto auxiliar "sesiones": no forma parte de este repositorio
+sesiones/
+
+# Datos persistentes de Docker
+datos/
+
+# Archivos temporales y de prueba
+tmp_*
+*.tmp
+*.log
+pract.py
+fb.html
+registros.json
+
+# Cachés de pruebas y linters
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node y frontend
+node_modules/
+.angular/
+*.tsbuildinfo
 
 # Editores e IDEs
 .vscode/
@@ -29,5 +57,14 @@ documentos_generados/*
 *.swp
 *.swo
 
-# Mac/OSX
+# Sistema operativo
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Bases de datos locales
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
